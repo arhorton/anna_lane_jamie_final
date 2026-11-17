@@ -15,7 +15,6 @@
 # LIST OF QUESTIONS FOR JAVIER:
 ## 1) How to solve the issue where we want to take in one required parameter and have one optional, but we want the calculations to happen the same no matter how many parameters are input?
 ## 2) How do we create the count variable?
-## 
 
 ## importing the various packages that I need to write this code
 print("Importing packages")
@@ -54,15 +53,25 @@ year = args.year
 species = ["species1", "--species2"]
 year = year
 api = "https://api.gbif.org/v1"
-records = []
 
-for name in species1:
-    if species2 != NULL: ## double check with Javier
-        
+
+def get_records(species1, species2=None, year=year, api = api):
+    if isinstance(species1, str):
+        species1 = [species1]
+    if isinstance(species2, str):
+        species2 = [species2]
+
+    to_find = [(n, "species1") for n in species1]
+    if species2 is not None:
+        to_find += [(n, "species2") for n in species2] ## making it so that species 2 is not required, but it can be input
+
+    records = []
+
+    for name, group in to_find:    
     # 1. Find the GBIF taxon identifier for the scientific name.
-    response = requests.get(
-        f"{api}/species/match",
-        params={"name": name, "strict": "true"},
+        response = requests.get(
+            f"{api}/species/match",
+            params={"name": name, "strict": "true"},
         timeout=60
     )
     response.raise_for_status()
@@ -91,8 +100,7 @@ for name in species1:
     }
 
     # 3. Retrieve successive pages of records.
-    species1_records = []
-
+    species_records = []
     while True:
         response = requests.get(
             f"{api}/occurrence/search",
@@ -111,8 +119,9 @@ for name in species1:
 
         for record in page["results"]:
             record["queried_species"] = name
+            records["species_group"] = group ## tells you which input it came from
 
-        species1_records.extend(page["results"])
+        species_records.extend(page["results"])
 
         if page.get("endOfRecords") or not page["results"]:
             break
@@ -120,8 +129,9 @@ for name in species1:
         parameters["offset"] += len(page["results"])
         time.sleep(0.2)
 
-    records.extend(species1_records)
-    print(f"{name}: {len(species1_records):,} records") 
+    records.extend(species_records)
+    print(f"{name}: {len(group):,} records") 
+    return records
 
 species1_df = pd.DataFrame(records)
 
