@@ -27,3 +27,5 @@ Borrowed code: Javier Arce-Nazario's GEOG 592 Python code and Lane Erwin's code 
 Outside assistance: Claude AI, ChatGPPT
 
 Anna Horton's contributions: I fixed the get_records function so that it would apply the way we wanted to work. I then created the spatial joins, translated the created dataframes from non-spatial to spatial based on the North Carolina updated CRS (6543), and created the alpha, beta, gamma diversity, population density, and total species count variable outputs within our .ecology() function. I also wrote the README file, the limitations of the workflow in the results.md file, and the Contributions and Acknowledgements section in the results.md file as well. I also wrote part of the data.md file included in this module. 
+
+Jamie Grant's contributions: I wrote the ecology map funciton that calculates population density and species occurence. Within population density, I created code that calculates county area and then the population data per mi2. This map function creates 2 maps as seen in our code I also created code within the ecology base function to calculate shannon weiner index.
