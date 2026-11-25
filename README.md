@@ -17,7 +17,7 @@ Available inputs or settings:
 The only available inputs for this code are the species1 scientific name, the year, and the species2 scientific name if it is applicable. ecology() is called with just one input of these parameters, but .ecology_map() requires an additional inclusion of the parameters as they are separate calls. The ecology() function takes in both species' and the nc_counties as parameters. 
 
 Expected outputs: 
-By the end of the run of just the .ecology() method, you will end up with two dataframes. One will contain the alpha, beta, and gamma, and the second will contain the Shannon-Weiner index, the population density per North Carolina county, and the species evenness. If you execute the second part of our program, otherwise known as ecology_map(), you will be able to generate occurence and population density maps. The second half of the code will require an additional input of the same parameters above because they are designed to be separate entities that can be run if desired. 
+By the end of the run of just the .ecology() method, you will end up with two dataframes. One will contain the alpha, beta, and gamma, and the second will contain the Shannon-Weiner index, the population density per North Carolina county, and the species evenness. If you execute the second part of our program, otherwise known as ecology_map(), you will be able to generate occurence and population density maps. The second half of the code will require an additional input of the same parameters above because they are designed to be separate entities that can be run if desired. If the mapping function is run, there will be a species occurence map and a population density map output at the end. 
 
 One usage example: 
 
