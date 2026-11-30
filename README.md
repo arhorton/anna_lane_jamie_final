@@ -46,7 +46,11 @@ Below is a table using the example
 1        0          0.000000             0.0                 0   
 2        0          0.000000             0.0                 0   
 3        0          0.000000             0.0                 0   
-4        3          0.084262            -0.0                 1   
+4        3          0.084262            -0.0                 1  
+
+[100 rows x 10 columns]
+   alpha_mean_richness_per_county  beta_gamma_over_alpha  gamma_total_species
+0                        1.034483               1.933333                    2 
 
 Contributions and acknowledgements: 
 Data sources: GBIF API (borrowed from the file that we worked on in class)
