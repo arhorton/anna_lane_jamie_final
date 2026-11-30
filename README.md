@@ -27,6 +27,26 @@ One usage example:
 If a plant scientist would like to understand the spatial and ecological distribution of two species of oak tree (this example will use red oak, or Quercus rubra, and the laurel oak, or Quercus laurifolia). They would be able to input species1 as Quercus ruba and species2 as Quercus laurifolia for whichever year they choose. This way, if they were deciding where to go sample these trees, they could rely on the citizen science observations as part of their protocol to decide on this plan and better understand the distribution of these species in relation to each other. If they choose to call .ecology_map(), they will be able to generate a spatial distribution of the species observations themselves and compare their location to the location of these trees across the state during the year that they input. 
 ![alt text](example_output.png)
 [text](NC_Example_Atlas.pdf)
+Below is a table using the example
+             NAMELSAD       ALAND   area_mi2  count1  density1_per_mi2  \
+0     Columbus County  2429920494  87.161404       0          0.000000   
+1     Cherokee County  1179842036  42.321010       0          0.000000   
+2         Polk County   615606325  22.081838       0          0.000000   
+3         Ashe County  1104023356  39.601389       0          0.000000   
+4         Dare County   992558552  35.603139       0          0.000000   
+..                ...         ...        ...     ...               ...   
+95    Franklin County  1273761678  45.689913       0          0.000000   
+96     Iredell County  1487784939  53.366941       0          0.000000   
+97  Washington County   897456201  32.191812       0          0.000000   
+98      Gaston County   921389625  33.050305       1          0.030257   
+99     Caswell County  1101995790  39.528660       1          0.025298   
+
+    count2  density2_per_mi2  shannon_wiener  species_richness  \
+0        0          0.000000             0.0                 0   
+1        0          0.000000             0.0                 0   
+2        0          0.000000             0.0                 0   
+3        0          0.000000             0.0                 0   
+4        3          0.084262            -0.0                 1   
 
 Contributions and acknowledgements: 
 Data sources: GBIF API (borrowed from the file that we worked on in class)
