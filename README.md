@@ -26,7 +26,10 @@ One usage example:
 
 If a plant scientist would like to understand the spatial and ecological distribution of two species of oak tree (this example will use red oak, or Quercus rubra, and the laurel oak, or Quercus laurifolia). They would be able to input species1 as Quercus ruba and species2 as Quercus laurifolia for whichever year they choose. This way, if they were deciding where to go sample these trees, they could rely on the citizen science observations as part of their protocol to decide on this plan and better understand the distribution of these species in relation to each other. If they choose to call .ecology_map(), they will be able to generate a spatial distribution of the species observations themselves and compare their location to the location of these trees across the state during the year that they input. 
 ![alt text](example_output.png)
+
+This text link is a link to an example atlas PDF
 [text](NC_Example_Atlas.pdf)
+
 Below is a table using the example
              NAMELSAD       ALAND   area_mi2  count1  density1_per_mi2  \
 0     Columbus County  2429920494  87.161404       0          0.000000   
